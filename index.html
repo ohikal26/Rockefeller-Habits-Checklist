@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Rockefeller Habits Checklist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBF8F3; --ink:#1A1A1A; --stone:#6B6B6B; --stone-light:#B8B5AE; --rule:#D9D4CB;
+  --ochre:#C49A3D; --ochre-deep:#9C7826; --ochre-tint:#F4ECD6;
+  --olive:#7A8450; --olive-deep:#5F6A3D; --olive-tint:#EDEFE3;
+  --terra:#A05A3C; --terra-deep:#7E4327; --terra-tint:#EFDDD2;
+  --serif:'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --sans:-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+*{ margin:0; padding:0; box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{ background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased; }
+.wrap{ max-width:920px; margin:0 auto; padding:54px 30px 120px 30px; }
+
+.eyebrow{ font-size:12px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--ochre-deep); margin-bottom:18px; }
+h1.title{ font-family:var(--serif); font-weight:400; font-size:54px; line-height:1.05; letter-spacing:-.01em; margin-bottom:14px; }
+h1.title em{ font-style:italic; color:var(--ochre-deep); }
+.lead{ font-size:17px; color:var(--stone); max-width:680px; line-height:1.6; }
+.lead + .lead{ margin-top:10px; }
+
+.legend{ background:#FFF; border:1px solid var(--rule); border-radius:4px; padding:16px 20px; margin:30px 0 8px 0; font-size:13px; color:var(--stone); }
+.legend .lh{ font-weight:600; color:var(--ink); margin-bottom:10px; font-size:13px; }
+.legend .levels{ display:flex; flex-wrap:wrap; gap:9px 18px; }
+.legend .lv{ display:flex; align-items:center; gap:8px; }
+.legend .sw{ width:14px; height:14px; border-radius:3px; flex:none; }
+.legend .rng{ font-weight:700; color:var(--ink); }
+
+.progress-wrap{ position:sticky; top:0; z-index:30; background:var(--paper); padding:14px 0 12px 0; margin-bottom:8px; border-bottom:1px solid var(--rule); }
+.progress-row{ display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--stone); margin-bottom:7px; }
+.progress-row b{ color:var(--ink); font-weight:600; }
+.bar{ height:6px; background:var(--rule); border-radius:99px; overflow:hidden; }
+.bar > span{ display:block; height:100%; width:0; background:var(--ochre-deep); border-radius:99px; transition:width .3s ease; }
+
+.habit{ background:#FFF; border:1px solid var(--rule); border-radius:5px; padding:24px 26px; margin-top:18px; scroll-margin-top:90px; }
+.habit-head{ display:flex; gap:16px; align-items:flex-start; }
+.habit-num{ font-family:var(--serif); font-size:30px; line-height:1; color:var(--ochre-deep); flex:none; width:46px; }
+.habit-titles{ flex:1; }
+.habit-short{ font-family:var(--serif); font-size:21px; line-height:1.15; }
+.habit-statement{ font-size:14px; color:var(--stone); margin-top:3px; line-height:1.45; }
+.habit-chip{ flex:none; text-align:right; min-width:96px; }
+.chip-pct{ font-family:var(--serif); font-size:24px; line-height:1; }
+.chip-pct .den{ font-size:13px; color:var(--stone-light); }
+.chip-status{ font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin-top:5px; color:var(--stone-light); }
+
+.items{ margin-top:18px; border-top:1px solid var(--rule); }
+.item{ display:flex; gap:18px; align-items:center; justify-content:space-between; padding:14px 0; border-bottom:1px solid var(--rule); }
+.item:last-child{ border-bottom:none; padding-bottom:2px; }
+.item-text{ font-size:14.5px; line-height:1.45; flex:1; }
+.seg{ display:flex; gap:4px; flex:none; flex-wrap:wrap; justify-content:flex-end; max-width:380px; }
+.seg button{ font-family:var(--sans); font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; width:32px; height:34px; border:1px solid var(--rule); background:#FFF; color:var(--stone); border-radius:3px; cursor:pointer; transition:all .1s; line-height:1; }
+.seg button:hover{ border-color:var(--stone-light); color:var(--ink); }
+.seg button.sel{ color:#FFF; border-color:transparent; }
+
+.actions{ display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
+.btn{ font-family:var(--sans); font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; padding:13px 24px; border-radius:3px; cursor:pointer; transition:all .15s; border:1px solid var(--ochre-deep); }
+.btn.primary{ background:var(--ochre-deep); color:var(--paper); }
+.btn.primary:hover{ background:var(--ochre); border-color:var(--ochre); }
+.btn.ghost{ background:transparent; color:var(--ochre-deep); }
+.btn.ghost:hover{ background:var(--ochre-tint); }
+.btn.copied{ background:var(--olive-deep); border-color:var(--olive-deep); color:#FFF; }
+
+.results{ margin-top:48px; scroll-margin-top:90px; }
+.results-head{ font-family:var(--serif); font-size:30px; margin-bottom:6px; }
+.results-head em{ font-style:italic; color:var(--ochre-deep); }
+.results-sub{ font-size:14px; color:var(--stone); margin-bottom:24px; }
+.gauge{ background:var(--ink); color:var(--paper); border-radius:6px; padding:30px 34px; display:flex; gap:30px; align-items:center; flex-wrap:wrap; }
+.gauge .big{ font-family:var(--serif); font-size:60px; line-height:.95; }
+.gauge .big .den{ font-size:22px; color:#A9A296; }
+.gauge .g-body{ flex:1; min-width:240px; }
+.gauge .g-band{ font-family:var(--serif); font-size:23px; margin-bottom:6px; }
+.gauge .g-lvl{ font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#A9A296; margin-bottom:8px; }
+.gauge .g-note{ font-size:14.5px; color:#D8D2C7; line-height:1.55; }
+
+.dash{ margin-top:30px; }
+.dash-title{ font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--stone); margin-bottom:16px; }
+.dbar{ display:flex; align-items:center; gap:14px; margin-bottom:13px; cursor:pointer; }
+.dbar .lbl{ width:210px; flex:none; font-size:13.5px; line-height:1.25; }
+.dbar .lbl .dn{ color:var(--stone-light); font-weight:700; margin-right:6px; }
+.dbar .track{ flex:1; height:22px; background:var(--rule); border-radius:3px; overflow:hidden; }
+.dbar .track > span{ display:block; height:100%; width:0; border-radius:3px; transition:width .5s ease; }
+.dbar .val{ width:84px; flex:none; text-align:right; font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; }
+.dbar .val .lv{ display:block; font-size:10px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--stone-light); margin-top:2px; }
+.dbar.empty .val{ color:var(--stone-light); font-weight:400; }
+
+.focus{ margin-top:34px; background:var(--ochre-tint); border:1px solid var(--ochre); border-radius:6px; padding:26px 30px; }
+.focus-tag{ font-size:11.5px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--ochre-deep); margin-bottom:8px; }
+.focus h3{ font-family:var(--serif); font-weight:400; font-size:26px; line-height:1.1; margin-bottom:12px; }
+.focus p{ font-size:14.5px; color:#5a4a28; line-height:1.6; margin-bottom:14px; }
+.focus .next-h{ font-size:11.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--ochre-deep); margin-bottom:9px; }
+.focus li{ list-style:none; padding-left:24px; position:relative; font-size:14px; line-height:1.5; margin-bottom:7px; color:var(--ink); }
+.focus li::before{ content:""; position:absolute; left:2px; top:8px; width:6px; height:6px; border-radius:50%; background:var(--ochre-deep); }
+.focus li .sc{ font-weight:700; color:var(--terra); margin-left:4px; }
+.candidates{ font-size:13.5px; color:#5a4a28; margin-top:16px; padding-top:14px; border-top:1px solid var(--ochre); }
+.candidates b{ color:var(--ochre-deep); }
+
+details.how{ margin-top:26px; border-top:1px solid var(--rule); padding-top:18px; }
+details.how summary{ cursor:pointer; font-size:13px; font-weight:600; letter-spacing:.04em; color:var(--ochre-deep); list-style:none; }
+details.how summary::-webkit-details-marker{ display:none; }
+details.how summary::before{ content:"+ "; }
+details.how[open] summary::before{ content:"\2013 "; }
+details.how .body{ font-size:13.5px; color:var(--stone); line-height:1.6; margin-top:12px; }
+details.how .body b{ color:var(--ink); }
+
+.foot{ margin-top:46px; padding-top:20px; border-top:1px solid var(--rule); font-size:12px; color:var(--stone-light); line-height:1.6; }
+.empty-note{ font-size:13.5px; color:var(--stone); font-style:italic; margin-top:14px; }
+.hidden{ display:none !important; }
+
+@media (max-width:680px){
+  .wrap{ padding:38px 18px 90px 18px; }
+  h1.title{ font-size:40px; }
+  .item{ flex-direction:column; align-items:stretch; gap:11px; }
+  .seg{ max-width:none; justify-content:space-between; }
+  .seg button{ flex:1 0 auto; }
+  .dbar .lbl{ width:128px; }
+  .gauge{ padding:24px; gap:18px; }
+  .gauge .big{ font-size:48px; }
+}
+@media print{
+  .progress-wrap, .actions, .seg, details.how, .legend{ display:none !important; }
+  body{ background:#fff; }
+  .habit{ break-inside:avoid; }
+  .gauge{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Execution &middot; Your operating system</div>
+    <h1 class="title">The Rockefeller<br>Habits <em>Checklist.</em></h1>
+    <p class="lead">Ten habits, twenty practices. They are the operating system underneath every company that scales without breaking. Score each practice from 1 to 10, honestly, as it runs today, not as you hope it will.</p>
+    <p class="lead">It takes about five minutes. Every score rolls up into five levels, from not in place to fully embedded, so you can see which habits are strong, which need work, and the one place worth starting. Some practices assume a larger company with middle managers or an advisory board. If that is not you yet, score it as it stands. The point is to see the road ahead, then choose what matters now.</p>
+  </header>
+
+  <div class="legend" aria-label="scoring levels">
+    <div class="lh">How to score: 1 means not happening, 10 means fully embedded. Scores group into five levels.</div>
+    <div class="levels">
+      <span class="lv"><span class="sw" style="background:var(--terra-deep)"></span><span class="rng">1&ndash;2</span>&nbsp;Not in place</span>
+      <span class="lv"><span class="sw" style="background:var(--terra)"></span><span class="rng">3&ndash;4</span>&nbsp;Getting started</span>
+      <span class="lv"><span class="sw" style="background:var(--ochre)"></span><span class="rng">5&ndash;6</span>&nbsp;Taking shape</span>
+      <span class="lv"><span class="sw" style="background:var(--olive)"></span><span class="rng">7&ndash;8</span>&nbsp;Working well</span>
+      <span class="lv"><span class="sw" style="background:var(--olive-deep)"></span><span class="rng">9&ndash;10</span>&nbsp;Fully embedded</span>
+    </div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-row"><span><b id="pcount">0</b> of 20 practices scored</span><span id="pmsg">Start anywhere</span></div>
+    <div class="bar"><span id="pbar"></span></div>
+  </div>
+
+  <div id="habits"></div>
+
+  <div class="actions">
+    <button class="btn primary" onclick="document.getElementById('results').scrollIntoView()">See where to focus</button>
+    <button class="btn ghost" id="copyBtn" onclick="copyLink()">Copy link to my results</button>
+    <button class="btn ghost" onclick="resetAll()">Reset</button>
+    <button class="btn ghost" onclick="window.print()">Print / save PDF</button>
+  </div>
+
+  <section class="results" id="results">
+    <div class="results-head">Where you stand, and <em>where to start.</em></div>
+    <div class="results-sub" id="resultsSub">Score the practices above and your picture builds here.</div>
+
+    <div class="gauge">
+      <div class="big" id="ovPct">--</div>
+      <div class="g-body">
+        <div class="g-lvl" id="ovLvl"></div>
+        <div class="g-band" id="ovBand">Not yet scored</div>
+        <div class="g-note" id="ovNote">Score the twenty practices to see your overall habit health.</div>
+      </div>
+    </div>
+
+    <div class="dash">
+      <div class="dash-title">The ten habits, weakest shows the work</div>
+      <div id="dashBars"></div>
+    </div>
+
+    <div class="focus hidden" id="focusBox">
+      <div class="focus-tag">Where to start</div>
+      <h3 id="focusTitle"></h3>
+      <p id="focusWhy"></p>
+      <div class="next">
+        <div class="next-h">The practices to build first</div>
+        <ul id="focusList"></ul>
+      </div>
+      <div class="candidates" id="focusCand"></div>
+    </div>
+    <div class="empty-note hidden" id="focusEmpty">Finish scoring all twenty practices to lock in your focus area. The bars above already show how each habit is trending.</div>
+
+    <details class="how">
+      <summary>How this is scored</summary>
+      <div class="body">
+        <p>Each practice is scored from <b>1 to 10</b>. A habit's score is the average of its two practices. Your overall score is the average across every practice you have scored.</p>
+        <p style="margin-top:10px">Every score, for a practice, a habit, or the whole company, falls into one of five levels: <b>Not in place (1&ndash;2)</b>, <b>Getting started (3&ndash;4)</b>, <b>Taking shape (5&ndash;6)</b>, <b>Working well (7&ndash;8)</b>, and <b>Fully embedded (9&ndash;10)</b>. The tool points you to your lowest habit, because the discipline here is focus: pick one, not ten. As the materials put it, trying to master every habit at once is how nothing changes.</p>
+      </div>
+    </details>
+  </section>
+
+  <div class="foot">
+    The Rockefeller Habits Checklist, adapted from Scaling Up by Verne Harnish. Built for the Scaling Up Masterclass. Performance Coaching &amp; Consulting.
+  </div>
+
+</div>
+
+<script>
+const HABITS = [
+  { short:"Healthy team", statement:"The executive team is healthy and aligned.", items:[
+    "The team meets frequently, weekly is best, for strategic thinking.",
+    "The team can hold constructive debates, and everyone feels free to take part."
+  ]},
+  { short:"Alignment on the #1 thing", statement:"Everyone is aligned with the one thing that must be accomplished this quarter to move the company forward.", items:[
+    "The Critical Number to move the company ahead this quarter is identified.",
+    "3 to 5 Priorities (Rocks) that support the Critical Number are ranked for the quarter."
+  ]},
+  { short:"Meeting rhythm", statement:"A communication rhythm is set, and information moves through the company accurately and quickly.", items:[
+    "Everyone is in a daily huddle that lasts less than 15 minutes.",
+    "Every team holds a weekly meeting."
+  ]},
+  { short:"Clear accountability", statement:"Every part of the organization has one person accountable for goals being met.", items:[
+    "The Function Accountability Chart is complete: right people, right things, done right.",
+    "Each of the 4 to 9 core processes has someone accountable for it."
+  ]},
+  { short:"Employee feedback", statement:"Ongoing employee input is collected to surface obstacles and opportunities.", items:[
+    "Leaders hold a Start, Stop, Keep conversation with at least one employee weekly.",
+    "Employee input on obstacles and opportunities is collected every week."
+  ]},
+  { short:"Customer feedback", statement:"Customer feedback is reported and analyzed as often and as accurately as the financials.", items:[
+    "Leaders hold a 4-question conversation with at least one end user weekly.",
+    "Everyone in the company helps collect customer data."
+  ]},
+  { short:"Values and purpose alive", statement:"The Core Values and Purpose are alive in the organization.", items:[
+    "Core Values are discovered, Purpose is articulated, and all employees know both.",
+    "Hiring, reviews, and recognition all align with the Values and Purpose."
+  ]},
+  { short:"Articulate the strategy", statement:"Employees can accurately articulate the key parts of the company's strategy.", items:[
+    "The Core Customer is defined, a profile in 25 words or less.",
+    "The BHAG (Big Hairy Audacious Goal) is set, and progress is tracked and visible."
+  ]},
+  { short:"Know a great day or week", statement:"Every employee can say, in numbers, whether they had a good day or week.", items:[
+    "1 or 2 KPIs are reported on weekly for every role or person.",
+    "Each employee has one Critical Number tied to the company's, a clear line of sight."
+  ]},
+  { short:"Plans and performance visible", statement:"The company's plans and performance are visible to everyone.", items:[
+    "Scoreboards everywhere show current progress on KPIs and the Critical Number.",
+    "Values, Purpose, and Priorities are posted throughout the company."
+  ]}
+];
+
+const state = {}; // key `${h}-${i}` -> 1..10
+
+function levelOf(score){
+  if (score === null || score === undefined) return {n:0, name:'Unrated', color:'var(--stone-light)'};
+  if (score < 3) return {n:1, name:'Not in place',    color:'var(--terra-deep)'};
+  if (score < 5) return {n:2, name:'Getting started', color:'var(--terra)'};
+  if (score < 7) return {n:3, name:'Taking shape',    color:'var(--ochre)'};
+  if (score < 9) return {n:4, name:'Working well',    color:'var(--olive)'};
+  return            {n:5, name:'Fully embedded',  color:'var(--olive-deep)'};
+}
+const OVERALL_NOTE = {
+  1:"Most of these habits are not yet running. That is normal early on. Pick one to build this quarter and start there.",
+  2:"A few habits have taken hold, most are still early. Resist fixing everything at once and choose one to push.",
+  3:"The foundations are in and several habits are working. Close the biggest gaps below, one at a time.",
+  4:"Most habits are running well. Tighten the few that lag and the whole system gets sharper.",
+  5:"The habits are deeply embedded. The work now is holding the standard as you grow, not adding more."
+};
+
+const habitsEl = document.getElementById('habits');
+HABITS.forEach((h, hi) => {
+  const card = document.createElement('div');
+  card.className = 'habit';
+  card.id = 'habit-' + hi;
+  let itemsHtml = '';
+  h.items.forEach((txt, ii) => {
+    let segs = '';
+    for (let v=1; v<=10; v++) segs += `<button data-v="${v}" onclick="select(${hi},${ii},${v})">${v}</button>`;
+    itemsHtml += `<div class="item"><div class="item-text">${txt}</div><div class="seg" id="seg-${hi}-${ii}">${segs}</div></div>`;
+  });
+  card.innerHTML = `
+    <div class="habit-head">
+      <div class="habit-num">${hi+1}</div>
+      <div class="habit-titles">
+        <div class="habit-short">${h.short}</div>
+        <div class="habit-statement">${h.statement}</div>
+      </div>
+      <div class="habit-chip"><div class="chip-pct" id="chip-${hi}">--</div><div class="chip-status" id="chipst-${hi}">not scored</div></div>
+    </div>
+    <div class="items">${itemsHtml}</div>`;
+  habitsEl.appendChild(card);
+});
+
+function paintSeg(hi, ii, v){
+  const seg = document.getElementById(`seg-${hi}-${ii}`);
+  const col = levelOf(v).color;
+  [...seg.children].forEach(btn => {
+    const on = (+btn.dataset.v === v);
+    btn.classList.toggle('sel', on);
+    btn.style.background = on ? col : '';
+    btn.style.borderColor = on ? 'transparent' : '';
+    btn.style.color = on ? '#fff' : '';
+  });
+}
+function select(hi, ii, v){
+  state[`${hi}-${ii}`] = v;
+  paintSeg(hi, ii, v);
+  recompute();
+  scheduleURL();
+}
+
+function habitData(hi){
+  let sum=0, n=0;
+  for (let ii=0; ii<2; ii++){ const k=`${hi}-${ii}`; if (k in state){ sum+=state[k]; n++; } }
+  return { rated:n, avg: n ? sum/n : null };
+}
+function fmt(x){ return (Math.round(x*10)/10).toFixed(1); }
+
+function recompute(){
+  let total=0, ratedItems=0;
+  HABITS.forEach((h, hi) => {
+    const d = habitData(hi);
+    const chip = document.getElementById(`chip-${hi}`);
+    const st = document.getElementById(`chipst-${hi}`);
+    const L = levelOf(d.avg);
+    chip.innerHTML = d.avg === null ? '--' : `${fmt(d.avg)}<span class="den"> / 10</span>`;
+    chip.style.color = d.avg === null ? 'var(--stone-light)' : L.color;
+    st.textContent = d.avg === null ? 'not scored' : L.name; st.style.color = L.color;
+  });
+  for (const k in state){ total += state[k]; ratedItems++; }
+  document.getElementById('pcount').textContent = ratedItems;
+  document.getElementById('pbar').style.width = (ratedItems/20*100) + '%';
+  document.getElementById('pmsg').textContent = ratedItems === 20 ? 'Complete' : (ratedItems === 0 ? 'Start anywhere' : (20-ratedItems) + ' to go');
+  updateResults(ratedItems, total);
+}
+
+function updateResults(ratedItems, total){
+  const sub = document.getElementById('resultsSub');
+  const ovPct = document.getElementById('ovPct');
+  const ovBand = document.getElementById('ovBand');
+  const ovLvl = document.getElementById('ovLvl');
+  const ovNote = document.getElementById('ovNote');
+
+  if (ratedItems === 0){
+    ovPct.textContent='--'; ovBand.textContent='Not yet scored'; ovLvl.textContent='';
+    ovNote.textContent='Score the twenty practices to see your overall habit health.';
+    sub.textContent='Score the practices above and your picture builds here.';
+  } else {
+    const avg = total/ratedItems;
+    const L = levelOf(avg);
+    ovPct.innerHTML = `${fmt(avg)}<span class="den"> / 10</span>`;
+    ovLvl.textContent = `Level ${L.n} of 5`;
+    ovBand.textContent = L.name + '.';
+    ovNote.textContent = OVERALL_NOTE[L.n];
+    sub.textContent = ratedItems < 20 ? `Based on ${ratedItems} of 20 practices scored so far.` : `Across all 20 practices. Here is where the work is.`;
+  }
+
+  const dash = document.getElementById('dashBars');
+  dash.innerHTML = '';
+  HABITS.forEach((h, hi) => {
+    const d = habitData(hi);
+    const L = levelOf(d.avg);
+    const row = document.createElement('div');
+    row.className = 'dbar' + (d.avg === null ? ' empty' : '');
+    row.onclick = () => document.getElementById('habit-'+hi).scrollIntoView();
+    row.innerHTML = `
+      <div class="lbl"><span class="dn">${hi+1}</span>${h.short}</div>
+      <div class="track"><span style="width:${d.avg===null?0:(d.avg/10*100)}%;background:${L.color}"></span></div>
+      <div class="val">${d.avg===null?'--':fmt(d.avg)+' / 10'}<span class="lv">${d.avg===null?'':L.name}</span></div>`;
+    dash.appendChild(row);
+  });
+
+  const focusBox = document.getElementById('focusBox');
+  const focusEmpty = document.getElementById('focusEmpty');
+  const ranked = HABITS.map((h,hi)=>({hi, ...habitData(hi)})).filter(x=>x.rated===2).sort((a,b)=> a.avg-b.avg);
+  if (ratedItems < 20 || ranked.length < 1){
+    focusBox.classList.add('hidden');
+    focusEmpty.classList.toggle('hidden', ratedItems === 0);
+    return;
+  }
+  focusEmpty.classList.add('hidden');
+  focusBox.classList.remove('hidden');
+  const low = ranked[0];
+  const h = HABITS[low.hi];
+  const L = levelOf(low.avg);
+  document.getElementById('focusTitle').textContent = `Habit ${low.hi+1}: ${h.short}.`;
+  document.getElementById('focusWhy').textContent =
+    `This is your lowest habit at ${fmt(low.avg)} out of 10, which puts it at "${L.name}". ${h.statement} Build this one and the rest get easier to run.`;
+  const items = h.items.map((t,ii)=>({t, v: state[`${low.hi}-${ii}`]})).sort((a,b)=>a.v-b.v);
+  const weak = items.filter(x=>x.v <= 5);
+  const show = (weak.length ? weak : items);
+  document.getElementById('focusList').innerHTML = show.map(x=>`<li>${x.t}<span class="sc">${x.v}/10</span></li>`).join('');
+  const cand = ranked.slice(0,2).map(x=>`Habit ${x.hi+1} (${fmt(x.avg)})`).join(' and ');
+  document.getElementById('focusCand').innerHTML =
+    `<b>Pick one, not ten.</b> Your lowest two are ${cand}. Choose the one that would unlock the most for where the business is right now, and make it this quarter's focus.`;
+}
+
+/* URL save / restore: each practice 1-10 stored as a single digit 0-9 = value-1, 'x' if unscored */
+function encode(){
+  let s='';
+  for (let hi=0; hi<10; hi++) for (let ii=0; ii<2; ii++){
+    const k=`${hi}-${ii}`; s += (k in state) ? String(state[k]-1) : 'x';
+  }
+  return s;
+}
+let urlTimer=null;
+function scheduleURL(){ clearTimeout(urlTimer); urlTimer=setTimeout(()=>{ try{ history.replaceState(null,'','#r='+encode()); }catch(e){} }, 400); }
+function decode(){
+  try{
+    const m = location.hash.match(/r=([0-9x]{20})/);
+    if(!m) return;
+    const s=m[1];
+    for (let hi=0; hi<10; hi++) for (let ii=0; ii<2; ii++){
+      const c = s[hi*2+ii];
+      if (c!=='x'){ const v=+c+1; state[`${hi}-${ii}`]=v; paintSeg(hi,ii,v); }
+    }
+  }catch(e){}
+}
+function copyLink(){
+  try{ history.replaceState(null,'','#r='+encode()); }catch(e){}
+  const btn=document.getElementById('copyBtn');
+  const done=()=>{ btn.textContent='Link copied'; btn.classList.add('copied'); setTimeout(()=>{ btn.textContent='Copy link to my results'; btn.classList.remove('copied'); },2400); };
+  const url=location.href;
+  if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(done).catch(()=>fallback(url,btn)); }
+  else fallback(url,btn);
+}
+function fallback(text,btn){
+  const ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select();
+  let ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta);
+  if(ok){ btn.textContent='Link copied'; btn.classList.add('copied'); setTimeout(()=>{ btn.textContent='Copy link to my results'; btn.classList.remove('copied'); },2400); }
+  else { btn.textContent='Copy from the address bar'; setTimeout(()=>{ btn.textContent='Copy link to my results'; },2400); }
+}
+function resetAll(){
+  for (const k in state) delete state[k];
+  document.querySelectorAll('.seg button').forEach(b=>{ b.classList.remove('sel'); b.style.background=''; b.style.borderColor=''; b.style.color=''; });
+  try{ history.replaceState(null,'',location.pathname); }catch(e){}
+  recompute(); window.scrollTo({top:0});
+}
+
+decode();
+recompute();
+</script>
+</body>
+</html>
